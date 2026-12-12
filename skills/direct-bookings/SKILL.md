@@ -12,12 +12,12 @@ Use the booking workflow that matches the user's intent and avoid duplicate look
 1. Resolve the property once with `list_properties`.
 2. Check the exact stay dates with `get_calendar_ari` before staging the booking.
 3. Reuse details the user already supplied. Do not search the guest base by default. Use `list_guests` only when the user explicitly asks to reuse an existing guest record, and search with information the user already provided.
-4. Collect only missing required values: property, arrival, departure, and guest email. Explain that email is required to create and service a direct booking. Ask for optional phone, pricing, guest count, or notes only when the user wants or needs them for this booking.
+4. Collect only missing required values: property, arrival, and departure. A booking can be created with a phone number only; ask for the guest email when a payment link is requested, since the link is sent by email. Ask for optional email, phone, pricing, guest count, or notes only when the user wants or needs them for this booking.
 5. Call `create_booking_preview` with the complete intended booking.
 6. Show a compact summary: property, dates, guest, occupancy, price, currency, status, and whether payment will be requested.
 7. If the user asked only to prepare the booking, stop. If the user explicitly asked to create it, call `create_booking_confirm` with only the approval token.
 
-When `request_payment=true`, provide a positive amount. Explain that the booking is created as pending, does not hold inventory while unpaid, and auto-confirms after successful payment. Do not promise that a payment link was sent until the confirm result says so.
+When `request_payment=true`, provide a positive amount and the guest email. Explain that the booking is created as pending, does not hold inventory while unpaid, and auto-confirms after successful payment. Do not promise that a payment link was sent until the confirm result says so.
 
 Never request or accept payment-card data, bank credentials, government identifiers, medical or biometric data, account passwords, access tokens, or unrelated personal information. Keep free-text notes short and strictly operational.
 
